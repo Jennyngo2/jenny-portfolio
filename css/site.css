@@ -134,6 +134,19 @@ img { max-width: 100%; display: block; }
 .timeline p { max-width: var(--measure); font-size: 16px; }
 .award { display: block; margin-top: 10px; font: italic 17px var(--aside); color: var(--halo); }
 
+/* toolkit: a sponsor wall of the tools I use */
+.tools { list-style: none; border-top: 1px solid var(--line); border-left: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tool { box-shadow: inset -1px -1px 0 var(--line); padding: 28px 24px; display: flex; flex-direction: column; gap: 6px; min-height: 190px; position: relative; overflow: hidden; }
+.tool::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 30% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%); opacity: 0; transition: opacity .35s; }
+.tool:hover::before { opacity: 1; }
+.tool__mark { height: 44px; display: flex; align-items: center; margin-bottom: 14px; position: relative; }
+.tool__logo { width: 40px; height: 40px; fill: var(--halo); transition: fill .3s; }
+.tool:hover .tool__logo { fill: var(--brand); }
+.tool__badge { width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--halo); border-radius: 9px; font: 500 15px/1 var(--body); color: var(--halo); transition: color .3s, border-color .3s; }
+.tool:hover .tool__badge { color: var(--brand); border-color: var(--brand); }
+.tool b { font-weight: 500; color: var(--halo); position: relative; }
+.tool span { font-size: 14px; color: var(--mist); position: relative; }
+
 /* AABT */
 .strands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .strand { background: var(--ink); padding: 28px; }
@@ -208,6 +221,7 @@ img { max-width: 100%; display: block; }
   .protos { grid-template-columns: 1fr; }
   .strands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timeline li { grid-template-columns: 1fr; gap: 8px; }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero__aside { text-align: left; }
 }
 @media (max-width: 600px) {
