@@ -455,7 +455,8 @@ html.variant-a:not(.sp-empty) .spbrowse.sp-only{display:none!important}
 .cs span.on{background:rgba(30,215,96,.16);color:var(--green)}
 .cs span.off{background:var(--s3)}
 .cs em{margin-left:auto;font-style:normal;font-size:11px;color:var(--sub)}
-.deal-b.nl{background:transparent;color:#9adbb0;box-shadow:inset 0 0 0 1px rgba(30,215,96,.4)}
+.deal-b.nl{background:transparent;color:#9adbb0;box-shadow:inset 0 0 0 1px rgba(30,215,96,.4);border-radius:10px;text-align:center;line-height:1.15;padding:4px 10px}
+.deal-b.nl small{display:block;font-size:10px;font-weight:600;opacity:.85}
 .mk-priv{font-size:11.5px;color:var(--sub)}
 .seen{color:var(--sub)}
 
@@ -1153,7 +1154,7 @@ html.sx-on #spApp.has-right{grid-template-columns:300px minmax(0,1fr) 320px}
           <p><span class="stage st-developed">Developed</span> over 50K listeners and followers</p></div>
         <div><b>Deal (set by the artist)</b>
           <p><span class="deal-b u">Unsigned</span> no label deal, open to talks</p>
-          <p><span class="deal-b nl">Unsigned · not looking</span> no deal, but not taking meetings now</p>
+          <p><span class="deal-b nl">Unsigned<small>not looking</small></span> no deal, but not taking meetings now</p>
           <p><span class="deal-b s">Signed</span> already with a label</p></div>
         <div><b>Your shortlist status (only you see this)</b>
           <p><span class="schip s-to-review">To review</span> saved, not contacted yet</p>
@@ -1793,7 +1794,7 @@ function renderUnderstood(){
   const ca = $("#clearAll"); if(ca) ca.onclick = clearAll;
 }
 
-const deal = a => a.signed ? `<span class="deal-b s">Signed</span>` : a.openToDeals ? `<span class="deal-b u" title="Artist says: open to deals">Unsigned</span>` : `<span class="deal-b nl" title="Artist says: not looking right now">Unsigned · not looking</span>`;
+const deal = a => a.signed ? `<span class="deal-b s">Signed</span>` : a.openToDeals ? `<span class="deal-b u" title="Artist says: open to deals">Unsigned</span>` : `<span class="deal-b nl" title="Artist says: not looking right now">Unsigned<small>not looking</small></span>`;
 const stageTag = a => `<span class="stage st-${a.stage.toLowerCase()}">${a.stage}</span>`;
 /* which number holds the artist in a lower tier (null if both agree) */
 const limit = a => { const m = tierOf(a.monthly), f = tierOf(a.followers); return m===f ? null : (f<m ? "followers" : "monthly"); };
