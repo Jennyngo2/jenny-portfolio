@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist Card, fair discovery for A&amp;R — Jenny Ngo</title>
+<meta name="description" content="Artist Card: a concept that helps A&R scouts find under-heard artists. A/B tested: 4.5x more new artists found per minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@200;300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .headline-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 48px; max-width: 1100px; }
+  .headline-stats div { background: transparent; padding: 24px; backdrop-filter: blur(4px); }
+  .headline-stats b { display: block; font: 200 clamp(40px, 5vw, 72px)/1 var(--display); color: var(--halo); }
+  .headline-stats span { display: block; margin-top: 10px; font-size: 14px; color: var(--haze); max-width: 28ch; }
+  .compare { display: grid; gap: 26px; max-width: 760px; }
+  .compare h3 { font: 400 15px var(--body); color: var(--haze); margin-bottom: 10px; }
+  .compare .row { display: grid; grid-template-columns: 110px 1fr 64px; gap: 12px; align-items: center; font-size: 14px; margin-top: 6px; }
+  .compare .row span { color: var(--mist); }
+  .compare .row b { font-weight: 500; color: var(--halo); text-align: right; }
+  .bar__fill--off { background: var(--steel); }
+  .legend { display: flex; gap: 24px; font-size: 13px; color: var(--mist); }
+  .legend i { display: inline-block; width: 22px; height: 8px; border-radius: 9px; margin-right: 8px; vertical-align: middle; }
+  .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); max-width: 980px; }
+  .modes > div { background: var(--ink); padding: 28px; }
+  .modes h3 { font: 300 20px var(--display); color: var(--halo); margin-bottom: 4px; }
+  .modes p.sub { font: italic 17px var(--aside); color: var(--mist); margin-bottom: 14px; }
+  .modes ul { padding-left: 1.1em; font-size: 15px; }
+  .tiers { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tiers span { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+  .tiers span b { color: var(--halo); font-weight: 500; }
+  .livewrap { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 1100px; height: min(78vh, 760px); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .livewrap iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+  .step--live { grid-template-columns: 1fr; }
+  @media (max-width: 900px) { .headline-stats, .modes { grid-template-columns: 1fr; } .livewrap { height: 80vh; } }
+  @media (max-width: 600px) { .compare .row { grid-template-columns: 80px 1fr 56px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__home" href="/">JN</a>
+  <ul class="nav__links">
+    <li><a href="/#about">About me</a></li>
+    <li><a href="/#prototypes" aria-current="true">My prototypes</a></li>
+    <li><a href="/#experience">My experiences</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="case-hero">
+  <a class="back" href="/#prototypes">Back to prototypes</a>
+  <h1>Artist Card</h1>
+  <p>Streaming search shows scouts the artists everyone already knows. Artist Card flips the order, so under-heard artists from every region get seen first.</p>
+  <div class="case-meta">
+    <div><span>Role</span>Product concept, prototype, research and testing</div>
+    <div><span>Users</span>A&amp;R scouts, talent bookers, label talent managers</div>
+    <div><span>Status</span>Live prototype, A/B tested</div>
+  </div>
+  <div class="headline-stats">
+    <div><b>4.5×</b><span>more new artists found per minute than Spotify-style search</span></div>
+    <div><b>100%</b><span>of picks were new artists, against 25% without Scout mode</span></div>
+    <div><b>7.9K</b><span>median listeners of picks, against about 256K without it</span></div>
+  </div>
+  <p><a class="btn" href="#live">Try the live prototype</a></p>
+</header>
+
+<main>
+<section class="step">
+  <div><div class="step__num">01</div><h2 class="step__name">The problem</h2></div>
+  <div class="step__body" data-reveal>
+    <p class="callout">Popularity-first ranking hides new artists, and hides artists far from home even more.</p>
+    <p>Through AABT and ESEA Music I meet artists with real talent and under 10K listeners, often based outside their home country. A scout searching on streaming apps today sees "most popular first": on Home, in search and in "Fans also like". Small artists sit at the bottom of every list.</p>
+    <p class="callout" style="font-size:clamp(20px,2.2vw,28px)">Research question: does a Scout mode help new artists get discovered more efficiently, and more fairly across regions?</p>
+    <p class="note">"New artist" means under 50K monthly listeners.</p>
+  </div>
+</section>
+
+<section class="step">
+  <div><div class="step__num">02</div><h2 class="step__name">Analysis: simulation</h2></div>
+  <div class="step__body" data-reveal>
+    <p>Before testing with users, I built a Monte Carlo model in Python: 1,000 simulated scouts, 30 runs, across 3 scenarios for how talent relates to popularity.</p>
+    <table class="table">
+      <thead><tr><th>Simulated result</th><th>Ranked list</th><th>Fair exposure</th></tr></thead>
+      <tbody>
+        <tr><td>Artists never seen by any scout</td><td>51%</td><td>0%</td></tr>
+        <tr><td>Scouts who found at least one new artist</td><td>6%</td><td>56%</td></tr>
+        <tr><td>Profiles viewed before the first new artist</td><td>7.2</td><td>1.9</td></tr>
+        <tr><td>Share of new artists ever reached</td><td>31%</td><td>92%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">All p &lt; 0.001. Held in every scenario except pick quality when "bigger = better".</p>
+  </div>
+</section>
+
+<section class="step">
+  <div><div class="step__num">03</div><h2 class="step__name">The solution</h2></div>
+  <div class="step__body" data-reveal>
+    <p>A Spotify-style concept (not affiliated) with one switch: Scout mode. Off, it behaves like streaming search today. On, it becomes a discovery tool built for scouts.</p>
+    <div class="modes">
+      <div>
+        <h3>Scout mode on</h3>
+        <p class="sub">Artist Card</p>
+        <ul>
+          <li><strong>Fair exposure:</strong> artists you haven't seen come first, in random order</li>
+          <li><strong>Tiers</strong> by listeners and followers</li>
+          <li><strong>Filters:</strong> sound, based in, roots (e.g. ESEA), signed or unsigned, international only</li>
+          <li><strong>AI search:</strong> "chill Vietnamese R&amp;B in London"</li>
+          <li><strong>Shortlist</strong> with status, notes and CSV export</li>
+          <li><strong>A&amp;R signals:</strong> 28-day growth, save rate, organic vs playlist, local vs abroad</li>
+          <li><strong>Wallet card</strong> artists can share, with a QR code</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Scout mode off</h3>
+        <p class="sub">The baseline: streaming search today</p>
+        <ul>
+          <li>Home, Search and Your Library</li>
+          <li>Most popular first everywhere</li>
+          <li>Monthly listeners on the artist page, followers hidden in About</li>
+          <li>Follow instead of shortlist</li>
+          <li>Full player, queue and playlists, so it feels real</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tiers"><span><b>Undercovered</b> under 10K</span><span><b>Rising</b> 10K to 50K</span><span><b>Developed</b> over 50K</span></div>
+  </div>
+</section>
+
+<section class="step">
+  <div><div class="step__num">04</div><h2 class="step__name">Testing</h2></div>
+  <div class="step__body" data-reveal>
+    <div class="flow"><span>Round 1: 5 vs 5</span><i>→</i><span>Round 2: 10 vs 10</span><i>→</i><span>Round 3: 10 vs 10, Spotify-style vs Scout mode</span></div>
+    <p>Three rounds of AI usability tests on TheySaid, with tester personas of A&amp;R scouts, talent bookers and label talent managers. Each round fixed the weakness of the one before: round 1 was too small, and round 2's baseline still had Artist Card's filters.</p>
+    <p>In round 3, both groups got the same tasks: find 3 new artists worth signing and save them, explain what told them each one was new, then find one more from a scene they wouldn't usually look at. I read every transcript, matched picks to listener counts, and ran Mann-Whitney U and Fisher's exact tests.</p>
+  </div>
+</section>
+
+<section class="step">
+  <div><div class="step__num">05</div><h2 class="step__name">Results</h2></div>
+  <div class="step__body" data-reveal>
+    <div class="legend"><span><i style="background:var(--steel)"></i>Scout off</span><span><i style="background:linear-gradient(90deg,var(--steel),var(--halo))"></i>Scout on</span></div>
+    <div class="compare" role="img" aria-label="Round 3 results. New artists saved per tester: 0.9 off, 4.0 on. Share of picks that were new: 25% off, 100% on. New artists per minute: 0.15 off, 0.67 on. Fairness rating: 4.0 off, 4.6 on.">
+      <div><h3>New artists saved per tester (p = 0.0001)</h3>
+        <div class="row"><span>Off</span><div class="bar__track"><div class="bar__fill bar__fill--off" style="width:22.5%"></div></div><b>0.9</b></div>
+        <div class="row"><span>On</span><div class="bar__track"><div class="bar__fill" style="width:100%"></div></div><b>4.0</b></div></div>
+      <div><h3>Share of picks that were new (p &lt; 0.0001)</h3>
+        <div class="row"><span>Off</span><div class="bar__track"><div class="bar__fill bar__fill--off" style="width:25%"></div></div><b>25%</b></div>
+        <div class="row"><span>On</span><div class="bar__track"><div class="bar__fill" style="width:100%"></div></div><b>100%</b></div></div>
+      <div><h3>New artists per minute (p = 0.0002)</h3>
+        <div class="row"><span>Off</span><div class="bar__track"><div class="bar__fill bar__fill--off" style="width:22.4%"></div></div><b>0.15</b></div>
+        <div class="row"><span>On</span><div class="bar__track"><div class="bar__fill" style="width:100%"></div></div><b>0.67</b></div></div>
+      <div><h3>Fairness to small artists, rated 1 to 5 (p = 0.005)</h3>
+        <div class="row"><span>Off</span><div class="bar__track"><div class="bar__fill bar__fill--off" style="width:80%"></div></div><b>4.0</b></div>
+        <div class="row"><span>On</span><div class="bar__track"><div class="bar__fill" style="width:92%"></div></div><b>4.6</b></div></div>
+    </div>
+    <table class="table">
+      <thead><tr><th>Also measured</th><th>Off</th><th>On</th><th>p</th></tr></thead>
+      <tbody>
+        <tr><td>Artists saved</td><td>3.7</td><td>4.0</td><td>0.17</td></tr>
+        <tr><td>Minutes for both tasks</td><td>6.5</td><td>6.0</td><td>0.38</td></tr>
+        <tr><td>Confidence picks are new</td><td>3.5</td><td>4.1</td><td>0.01</td></tr>
+        <tr><td>Ease</td><td>4.0</td><td>4.1</td><td>0.37</td></tr>
+        <tr><td>Speed</td><td>4.1</td><td>4.8</td><td>0.003</td></tr>
+      </tbody>
+    </table>
+    <p>With Scout mode, testers' picks came from Ghana, Cameroon, Thailand, Taiwan, Sri Lanka and the Philippines.</p>
+  </div>
+</section>
+
+<section class="step">
+  <div><div class="step__num">06</div><h2 class="step__name">Key insight</h2></div>
+  <div class="step__body" data-reveal>
+    <p class="callout">Without Scout mode, "a name I don't know" got treated as new.</p>
+    <p>Testers saved artists with 187K to 612K listeners and believed they had found someone early. Scout mode didn't make people click faster: time and ease stayed the same. It changed <strong>what</strong> they found.</p>
+  </div>
+</section>
+
+<section class="step">
+  <div><div class="step__num">07</div><h2 class="step__name">Limits and next steps</h2></div>
+  <div class="step__body" data-reveal>
+    <ul>
+      <li><strong>Limits:</strong> AI personas rather than real scouts, 10 per group, made-up artists and numbers, and picks read from transcripts rather than logged clicks.</li>
+      <li><strong>Fix what testers flagged:</strong> shortlist status stuck on "To review", worry about notes "saved on this device", and trust in artist-reported stats.</li>
+      <li><strong>Test with real people</strong> from the ESEA Music network.</li>
+      <li><strong>Write it up</strong> as part of my dissertation.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="step step--live" id="live">
+  <div><div class="step__num">08</div><h2 class="step__name">Try it live</h2></div>
+  <div class="step__body" data-reveal>
+    <p>Flip <strong>Scout mode</strong> on and off in the top-right corner to feel the difference yourself. Off is streaming search as it is today; on is Artist Card.</p>
+    <p><a class="btn" href="/prototypes/artist-card-live" target="_blank" rel="noopener">Open full screen</a></p>
+    <div class="livewrap"><iframe src="/prototypes/artist-card-live" title="Artist Card interactive prototype" loading="lazy"></iframe></div>
+    <p class="note">Made-up artists and numbers. Spotify-style concept, not affiliated with Spotify.</p>
+  </div>
+</section>
+
+<a class="next-case" href="/prototypes/market-tool"><span>Next prototype</span><b>Music Market Research AI</b></a>
+</main>
+
+<footer class="footer"><span>Jenny Ngo, London</span><a href="/">Back home</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="/js/motion.js"></script>
+</body>
+</html>
