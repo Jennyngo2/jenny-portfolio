@@ -92,6 +92,45 @@ img { max-width: 100%; display: block; }
 .btn:hover { background: var(--halo); color: var(--ink); }
 .btn:active { transform: scale(0.97); }
 
+/* ---------- JN Records hero ---------- */
+.label { position: relative; height: 100svh; min-height: 640px; overflow: hidden; outline: none;
+  background: radial-gradient(70% 55% at 50% 30%, #2b4157, transparent 70%), radial-gradient(60% 50% at 50% 100%, #1b2d40, transparent), var(--ink); }
+.label__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 1.2s ease; }
+.label.is-ready .label__canvas { opacity: 1; }
+.label__canvas:active { cursor: grabbing; }
+.label__mast, .label__now, .label__aside { transition: opacity .4s ease; }
+.label.is-opening .label__mast, .label.is-opening .label__now, .label.is-opening .label__aside { opacity: 0; pointer-events: none; }
+.label__veil { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; z-index: 6; }
+.label__mast { position: absolute; top: 96px; left: var(--pad); z-index: 3; max-width: 34ch; pointer-events: none; }
+.label__imprint { font: italic 400 20px var(--aside); color: var(--mist); }
+.label__name { font: 200 clamp(44px, 6.4vw, 104px)/0.95 var(--display); color: var(--halo); letter-spacing: -0.02em; margin: 6px 0 14px; text-shadow: 0 0 30px rgba(247,250,252,.25); }
+.label__sub { font-size: 15px; color: var(--haze); max-width: 40ch; }
+.label__now { position: absolute; left: var(--pad); bottom: clamp(32px, 6vh, 64px); z-index: 3; max-width: 380px; }
+.label__cat { display: flex; gap: 14px; align-items: baseline; font: 500 14px var(--body); color: var(--mist); letter-spacing: .04em; }
+.label__count { color: var(--steel); font-weight: 400; }
+.label__title { font: 300 clamp(30px, 3.4vw, 48px)/1.05 var(--display); color: var(--halo); margin: 8px 0 6px; }
+.label__type { font: italic 18px var(--aside); color: var(--halo); }
+.label__line { font-size: 15px; color: var(--haze); margin-top: 8px; min-height: 3em; }
+.label__ctrl { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+.label__ctrl .btn { margin-top: 0; }
+.label__arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(12,24,36,.5); color: var(--halo); font-size: 18px; cursor: pointer; transition: border-color .2s, background .2s; }
+.label__arrow:hover { border-color: var(--halo); background: rgba(247,250,252,.08); }
+.label__aside { position: absolute; right: var(--pad); bottom: clamp(32px, 6vh, 64px); z-index: 3; display: grid; justify-items: end; gap: 10px; }
+.label__sound { font-size: 13px; color: var(--halo); background: rgba(12,24,36,.5); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.label__sound[aria-pressed="true"] { border-color: var(--halo); }
+.label__hint { font-size: 12px; color: var(--mist); }
+/* plain catalogue: shown when 3D isn't available */
+.label__list { display: none; }
+.label.is-fallback .label__list, .no-js .label__list { display: block; position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); z-index: 3; width: min(460px, 50vw); }
+.label.is-fallback .label__ctrl, .label.is-fallback .label__aside, .label.is-fallback .label__now { display: none; }
+.label__list ol { list-style: none; border-top: 1px solid var(--line); }
+.label__list a { display: grid; grid-template-columns: 70px 1fr; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.label__list a span { grid-row: span 2; color: var(--mist); font-size: 13px; padding-top: 3px; }
+.label__list a b { font-weight: 500; color: var(--halo); }
+.label__list a small { color: var(--mist); font-size: 13px; }
+.label__list a:hover b { text-decoration: underline; }
+.proto__cat { font: 500 12px var(--body); letter-spacing: .06em; color: var(--mist); margin-bottom: 4px; }
+
 /* ---------- sections ---------- */
 .section { padding: clamp(80px, 14vh, 160px) var(--pad); border-top: 1px solid var(--line); }
 .section__head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; margin-bottom: 56px; align-items: end; }
@@ -223,6 +262,17 @@ img { max-width: 100%; display: block; }
   .timeline li { grid-template-columns: 1fr; gap: 8px; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero__aside { text-align: left; }
+}
+@media (max-width: 760px) {
+  .label__mast { top: 120px; }
+  .label__name { font-size: clamp(40px, 12vw, 64px); }
+  .label__sub { display: none; }
+  .label__now { right: var(--pad); max-width: none; }
+  .label__line { display: none; }
+  .label__aside { top: 120px; bottom: auto; }
+  .label__hint { display: none; }
+  .label.is-fallback .label__list { position: static; transform: none; width: auto; margin: 260px var(--pad) 0; }
+  .label.is-fallback { height: auto; padding-bottom: 40px; }
 }
 @media (max-width: 600px) {
   .nav { flex-direction: column; align-items: flex-start; gap: 8px; }

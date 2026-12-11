@@ -14,7 +14,7 @@
 <body>
 
 <nav class="nav" aria-label="Main">
-  <a class="nav__home" href="#top">JN</a>
+  <a class="nav__home" href="#top">JN Records</a>
   <ul class="nav__links">
     <li><a href="#about">About me</a></li>
     <li><a href="#prototypes">My prototypes</a></li>
@@ -26,21 +26,45 @@
   </ul>
 </nav>
 
-<header class="hero" id="top">
-  <div class="hero__photo" aria-hidden="true"></div>
-  <svg class="rays" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-  <div class="figure" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span><span class="f5"></span></div>
-  <div class="streaks" aria-hidden="true"></div>
+<header class="label" id="top" data-label-stage tabindex="-1">
+  <canvas class="label__canvas" aria-hidden="true"></canvas>
+  <div class="label__veil" data-veil aria-hidden="true"></div>
 
-  <h1 class="hero__name">JENNY NGO</h1>
-  <div class="hero__row">
-    <div class="hero__intro">
-      <em>Who am I?</em>
-      A former dancer studying finance, who started AABT to open doors for Asian artists in music and dance. Now building toward product and strategy in music tech.
-      <br><a class="btn" href="#prototypes">See my prototypes</a>
-    </div>
-    <p class="hero__aside">The artist on stage, and the business behind it.</p>
+  <div class="label__mast">
+    <p class="label__imprint">The catalogue, 2021 to now</p>
+    <h1 class="label__name">Jenny Ngo</h1>
+    <p class="label__sub">The artist on stage, and the business behind it. Former dancer, finance student at Bayes, founder of AABT. Every project here is a release.</p>
   </div>
+
+  <div class="label__now" aria-live="polite">
+    <p class="label__cat"><span data-cat>JN-001</span> <span class="label__count" data-count>1 / 8</span></p>
+    <h2 class="label__title" data-title>Artist Card</h2>
+    <p class="label__type" data-type>Prototype · A/B tested · 2026</p>
+    <p class="label__line" data-line>Fair discovery for A&amp;R. Scouts found 4.5× more new artists per minute.</p>
+    <div class="label__ctrl">
+      <button class="label__arrow" type="button" data-prev aria-label="Previous release">←</button>
+      <a class="btn label__open" href="/prototypes/artist-card" data-open>Open release</a>
+      <button class="label__arrow" type="button" data-next aria-label="Next release">→</button>
+    </div>
+  </div>
+
+  <div class="label__aside">
+    <button class="label__sound" type="button" data-sound aria-pressed="false">Sound off</button>
+    <p class="label__hint">Drag the platter, or use ← → keys</p>
+  </div>
+
+  <nav class="label__list" aria-label="Catalogue">
+    <ol>
+      <li><a href="/prototypes/artist-card"><span>JN-001</span><b>Artist Card</b><small>Prototype · A/B tested</small></a></li>
+      <li><a href="/prototypes/market-tool"><span>JN-002</span><b>Market Research AI</b><small>Prototype · in development</small></a></li>
+      <li><a href="/prototypes/adhd-game"><span>JN-003</span><b>Tempo</b><small>Concept · in research</small></a></li>
+      <li><a href="#aabt"><span>JN-004</span><b>AABT</b><small>Founder & Curator</small></a></li>
+      <li><a href="#experience"><span>JN-005</span><b>Ears &amp; Eats</b><small>Operations Director</small></a></li>
+      <li><a href="#experience"><span>JN-006</span><b>PRGX</b><small>Financial Analyst</small></a></li>
+      <li><a href="#experience"><span>JN-007</span><b>KPMG Vietnam</b><small>Risk Consulting Intern</small></a></li>
+      <li><a href="#dance"><span>JN-008</span><b>Dance</b><small>Project Pac · B-Wild</small></a></li>
+    </ol>
+  </nav>
 </header>
 
 <main>
@@ -80,18 +104,21 @@
   </div>
   <div class="protos">
     <a class="proto proto--card" href="/prototypes/artist-card" data-reveal style="grid-column:1/-1;min-height:520px">
+      <span class="proto__cat">JN-001</span>
       <span class="proto__status">Live prototype, A/B tested</span>
       <h3 class="proto__title">Artist Card: fair discovery for A&amp;R</h3>
       <p class="proto__text">Streaming search shows scouts the artists everyone already knows. Scout mode puts under-heard artists from every region first. In testing, scouts found 4.5× more new artists per minute.</p>
       <span class="proto__more">Read the analysis and results</span>
     </a>
     <a class="proto proto--market" href="/prototypes/market-tool" data-reveal>
+      <span class="proto__cat">JN-002</span>
       <span class="proto__status">Prototype in development</span>
       <h3 class="proto__title">Music Market Research AI</h3>
       <p class="proto__text">Type in an artist and a target country. Get a projection of viral potential, cultural fit, risk and opportunity, built only on public data.</p>
       <span class="proto__more">Read the analysis and solution</span>
     </a>
     <a class="proto proto--game" href="/prototypes/adhd-game" data-reveal>
+      <span class="proto__cat">JN-003</span>
       <span class="proto__status">Concept in research</span>
       <h3 class="proto__title">Tempo: a music game for focus</h3>
       <p class="proto__text">A consumer game for people with ADHD that turns small tasks into beats, and finished tasks into a song.</p>
@@ -252,5 +279,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="/js/motion.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module" src="/js/label.js"></script>
 </body>
 </html>
