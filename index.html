@@ -7,7 +7,7 @@
 <meta name="description" content="Jenny Ngo: former dancer, finance student at Bayes, founder of AABT. Building toward business strategy and product in music and entertainment tech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@200;300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@200;300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 <style>.proto--card::before{background:radial-gradient(50% 70% at 78% 40%,#eef3f7,transparent 70%),radial-gradient(40% 50% at 20% 90%,#51657a,transparent),linear-gradient(120deg,#1b2d40,#5d7389 60%,#9fb2c4);}</style>
 </head>
@@ -26,45 +26,102 @@
   </ul>
 </nav>
 
-<header class="label" id="top" data-label-stage tabindex="-1">
-  <canvas class="label__canvas" aria-hidden="true"></canvas>
-  <div class="label__veil" data-veil aria-hidden="true"></div>
-
-  <div class="label__mast">
-    <p class="label__imprint">The catalogue, 2021 to now</p>
-    <h1 class="label__name">Jenny Ngo</h1>
-    <p class="label__sub">The artist on stage, and the business behind it. Former dancer, finance student at Bayes, founder of AABT. Every project here is a release.</p>
-  </div>
-
-  <div class="label__now" aria-live="polite">
-    <p class="label__cat"><span data-cat>JN-001</span> <span class="label__count" data-count>1 / 8</span></p>
-    <h2 class="label__title" data-title>Artist Card</h2>
-    <p class="label__type" data-type>Prototype · A/B tested · 2026</p>
-    <p class="label__line" data-line>Fair discovery for A&amp;R. Scouts found 4.5× more new artists per minute.</p>
-    <div class="label__ctrl">
-      <button class="label__arrow" type="button" data-prev aria-label="Previous release">←</button>
-      <a class="btn label__open" href="/prototypes/artist-card" data-open>Open release</a>
-      <button class="label__arrow" type="button" data-next aria-label="Next release">→</button>
+<header class="cds" id="top" data-cds style="--n:8">
+  <div class="cds__sticky">
+    <div class="cds__credits" aria-live="polite">
+      <div class="cds__credit is-on" aria-hidden="false">
+        <h2>Artist Card</h2>
+        <dl><dt>Catalogue</dt><dd>JN-001</dd><dt>Role</dt><dd>Product concept, research, testing</dd><dt>Year</dt><dd>2026</dd><dt>Featuring</dt><dd>Scout mode<br>TheySaid A/B tests</dd></dl>
+      </div>
+      <div class="cds__credit" aria-hidden="true">
+        <h2>Music Market Research AI</h2>
+        <dl><dt>Catalogue</dt><dd>JN-002</dd><dt>Role</dt><dd>Product idea and build</dd><dt>Year</dt><dd>2026</dd><dt>Featuring</dt><dd>Public streaming data<br>Claude</dd></dl>
+      </div>
+      <div class="cds__credit" aria-hidden="true">
+        <h2>Tempo</h2>
+        <dl><dt>Catalogue</dt><dd>JN-003</dd><dt>Role</dt><dd>Product concept</dd><dt>Year</dt><dd>2026</dd><dt>Featuring</dt><dd>Music game<br>For focus</dd></dl>
+      </div>
+      <div class="cds__credit" aria-hidden="true">
+        <h2>Asian Artists Break Through</h2>
+        <dl><dt>Catalogue</dt><dd>JN-004</dd><dt>Role</dt><dd>Founder and curator</dd><dt>Year</dt><dd>2026</dd><dt>Featuring</dt><dd>Interviews<br>Sound Map<br>Mixtape Letters</dd></dl>
+      </div>
+      <div class="cds__credit" aria-hidden="true">
+        <h2>Ears &amp; Eats</h2>
+        <dl><dt>Catalogue</dt><dd>JN-005</dd><dt>Role</dt><dd>Operations Director, SEA Project Manager</dd><dt>Year</dt><dd>2026</dd><dt>Featuring</dt><dd>Live events<br>UMG</dd></dl>
+      </div>
+      <div class="cds__credit" aria-hidden="true">
+        <h2>PRGX</h2>
+        <dl><dt>Catalogue</dt><dd>JN-006</dd><dt>Role</dt><dd>Financial Analyst</dd><dt>Year</dt><dd>2025–26</dd><dt>Featuring</dt><dd>Recovery audit<br>UK retail</dd></dl>
+      </div>
+      <div class="cds__credit" aria-hidden="true">
+        <h2>KPMG Vietnam</h2>
+        <dl><dt>Catalogue</dt><dd>JN-007</dd><dt>Role</dt><dd>Risk Consulting Intern</dd><dt>Year</dt><dd>2024</dd><dt>Featuring</dt><dd>Forensic team</dd></dl>
+      </div>
+      <div class="cds__credit" aria-hidden="true">
+        <h2>Dance</h2>
+        <dl><dt>Catalogue</dt><dd>JN-008</dd><dt>Role</dt><dd>Competition dancer</dd><dt>Year</dt><dd>2021–25</dd><dt>Featuring</dt><dd>Project Pac<br>B-Wild</dd></dl>
+      </div>
     </div>
+    <div class="cds__intro">
+      <p class="cds__imprint">JN Records presents</p>
+      <h1 class="cds__name">Jenny Ngo</h1>
+      <p class="cds__sub">The artist on stage, and the business behind it. Every project is a release. Scroll to play through.</p>
+    </div>
+    <div class="cds__stage">
+      <div class="cds__track">
+        <button class="cd" type="button" data-title="Artist Card" data-hue="150" data-motif="rings" data-href="/prototypes/artist-card" aria-label="Artist Card, Product concept, research, testing, 2026. Open release" tabindex="0">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-001" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-001">JN-001  ·  Product concept, research, testing  ·  2026  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+        <button class="cd" type="button" data-title="Market AI" data-hue="205" data-motif="bars" data-href="/prototypes/market-tool" aria-label="Music Market Research AI, Product idea and build, 2026. Open release" tabindex="-1">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-002" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-002">JN-002  ·  Product idea and build  ·  2026  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+        <button class="cd" type="button" data-title="Tempo" data-hue="265" data-motif="dots" data-href="/prototypes/adhd-game" aria-label="Tempo, Product concept, 2026. Open release" tabindex="-1">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-003" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-003">JN-003  ·  Product concept  ·  2026  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+        <button class="cd" type="button" data-title="AABT" data-hue="20" data-motif="map" data-href="#aabt" aria-label="Asian Artists Break Through, Founder and curator, 2026. Open release" tabindex="-1">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-004" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-004">JN-004  ·  Founder and curator  ·  2026  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+        <button class="cd" type="button" data-title="Ears &amp; Eats" data-hue="345" data-motif="waves" data-href="#experience" aria-label="Ears &amp; Eats, Operations Director, SEA Project Manager, 2026. Open release" tabindex="-1">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-005" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-005">JN-005  ·  Operations Director, SEA Project Manager  ·  2026  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+        <button class="cd" type="button" data-title="PRGX" data-hue="45" data-motif="grid" data-href="#experience" aria-label="PRGX, Financial Analyst, 2025–26. Open release" tabindex="-1">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-006" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-006">JN-006  ·  Financial Analyst  ·  2025–26  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+        <button class="cd" type="button" data-title="KPMG" data-hue="195" data-motif="lines" data-href="#experience" aria-label="KPMG Vietnam, Risk Consulting Intern, 2024. Open release" tabindex="-1">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-007" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-007">JN-007  ·  Risk Consulting Intern  ·  2024  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+        <button class="cd" type="button" data-title="Dance" data-hue="300" data-motif="figure" data-href="#dance" aria-label="Dance, Competition dancer, 2021–25. Open release" tabindex="-1">
+          <span class="cd__spin"><span class="cd__art"></span><svg class="cd__rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rim-JN-008" d="M50,50 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#rim-JN-008">JN-008  ·  Competition dancer  ·  2021–25  ·  JN Records</textPath></text></svg></span><span class="cd__sheen"></span><span class="cd__hub"></span>
+        </button>
+      </div>
+    </div>
+    <div class="cds__bottom">
+      <div class="cds__quotes is-on"><figure><figcaption>A/B test, round 3</figcaption><p>4.5× more new artists per minute</p></figure><figure><figcaption>With Scout mode on</figcaption><p>100% of picks were new artists</p></figure></div>
+      <div class="cds__quotes"><figure><figcaption>Two inputs</figcaption><p>Artist and country in, a projection out</p></figure><figure><figcaption>Built on</figcaption><p>Public data only</p></figure></div>
+      <div class="cds__quotes"><figure><figcaption>The idea</figcaption><p>Small tasks become beats</p></figure><figure><figcaption>Status</figcaption><p>In research</p></figure></div>
+      <div class="cds__quotes"><figure><figcaption>Interview series</figcaption><p>8,000+ views so far</p></figure><figure><figcaption>The mission</figcaption><p>The map, not just the stage</p></figure></div>
+      <div class="cds__quotes"><figure><figcaption>Partnership</figcaption><p>Live collaborations with UMG</p></figure><figure><figcaption>The work</figcaption><p>Southeast Asian artists, centre stage</p></figure></div>
+      <div class="cds__quotes"><figure><figcaption>Recovered for clients</figcaption><p>£1.6M+</p></figure><figure><figcaption>PRGX Placement Awards 2026</figcaption><p>Operational Excellence winner</p></figure></div>
+      <div class="cds__quotes"><figure><figcaption>Anti-money laundering</figcaption><p>Rules made clear</p></figure><figure><figcaption>Built</figcaption><p>A sanctions screening database</p></figure></div>
+      <div class="cds__quotes"><figure><figcaption>Competed at</figcaption><p>World of Dance and UDO</p></figure><figure><figcaption>For me</figcaption><p>My first language</p></figure></div>
+    </div>
+    <div class="cds__ctrl">
+      <button type="button" data-prev aria-label="Previous release">←</button>
+      <span data-count>01 / 08</span>
+      <button type="button" data-next aria-label="Next release">→</button>
+      <button type="button" class="cds__open" data-open>Open release</button>
+    </div>
+    <noscript><ol class="cds__list">
+      <li><a href="/prototypes/artist-card"><span>JN-001</span><b>Artist Card</b><small>Product concept, research, testing, 2026</small></a></li>
+      <li><a href="/prototypes/market-tool"><span>JN-002</span><b>Music Market Research AI</b><small>Product idea and build, 2026</small></a></li>
+      <li><a href="/prototypes/adhd-game"><span>JN-003</span><b>Tempo</b><small>Product concept, 2026</small></a></li>
+      <li><a href="#aabt"><span>JN-004</span><b>Asian Artists Break Through</b><small>Founder and curator, 2026</small></a></li>
+      <li><a href="#experience"><span>JN-005</span><b>Ears &amp; Eats</b><small>Operations Director, SEA Project Manager, 2026</small></a></li>
+      <li><a href="#experience"><span>JN-006</span><b>PRGX</b><small>Financial Analyst, 2025–26</small></a></li>
+      <li><a href="#experience"><span>JN-007</span><b>KPMG Vietnam</b><small>Risk Consulting Intern, 2024</small></a></li>
+      <li><a href="#dance"><span>JN-008</span><b>Dance</b><small>Competition dancer, 2021–25</small></a></li>
+    </ol></noscript>
   </div>
-
-  <div class="label__aside">
-    <button class="label__sound" type="button" data-sound aria-pressed="false">Sound off</button>
-    <p class="label__hint">Drag the platter, or use ← → keys</p>
-  </div>
-
-  <nav class="label__list" aria-label="Catalogue">
-    <ol>
-      <li><a href="/prototypes/artist-card"><span>JN-001</span><b>Artist Card</b><small>Prototype · A/B tested</small></a></li>
-      <li><a href="/prototypes/market-tool"><span>JN-002</span><b>Market Research AI</b><small>Prototype · in development</small></a></li>
-      <li><a href="/prototypes/adhd-game"><span>JN-003</span><b>Tempo</b><small>Concept · in research</small></a></li>
-      <li><a href="#aabt"><span>JN-004</span><b>AABT</b><small>Founder & Curator</small></a></li>
-      <li><a href="#experience"><span>JN-005</span><b>Ears &amp; Eats</b><small>Operations Director</small></a></li>
-      <li><a href="#experience"><span>JN-006</span><b>PRGX</b><small>Financial Analyst</small></a></li>
-      <li><a href="#experience"><span>JN-007</span><b>KPMG Vietnam</b><small>Risk Consulting Intern</small></a></li>
-      <li><a href="#dance"><span>JN-008</span><b>Dance</b><small>Project Pac · B-Wild</small></a></li>
-    </ol>
-  </nav>
 </header>
 
 <main>
@@ -279,7 +336,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="/js/motion.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script type="module" src="/js/label.js"></script>
+<script src="/js/cds.js"></script>
 </body>
 </html>
