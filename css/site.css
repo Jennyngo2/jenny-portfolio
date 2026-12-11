@@ -107,7 +107,7 @@ img { max-width: 100%; display: block; }
 .cds__credit dt, .cds__credit dd { padding: 5px 0; border-bottom: 1px solid var(--hair); }
 .cds__credit dt { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; padding-top: 7px; color: var(--mist); }
 .cds__credit dd { text-align: right; }
-.cds__intro { position: absolute; bottom: 56px; right: var(--pad); z-index: 3; text-align: right; max-width: 30ch; }
+.cds__intro { position: absolute; bottom: 56px; right: var(--pad); z-index: 3; text-align: right; width: min(34ch, 30vw); }
 .cds__imprint { font: italic 400 17px var(--aside); color: var(--mist); }
 .cds__name { font: 200 clamp(32px, 3.6vw, 56px)/1 var(--serif); letter-spacing: -0.02em; margin: 4px 0 8px; text-shadow: 0 0 24px rgba(247,250,252,.45); }
 .cds__sub { font-size: 13px; color: var(--haze); }
@@ -133,7 +133,7 @@ img { max-width: 100%; display: block; }
 @keyframes cdspin { to { transform: rotate(360deg); } }
 .cds__bottom { position: absolute; left: 0; right: 0; bottom: 64px; height: 70px; z-index: 3; }
 .cds__credits, .cds__intro, .cds__ctrl { z-index: 4; }
-.cds__quotes { position: absolute; inset: 0; display: flex; justify-content: center; gap: clamp(32px, 8vw, 120px); opacity: 0; transition: opacity .45s; pointer-events: none; }
+.cds__quotes { position: absolute; top: 0; bottom: 0; left: var(--pad); right: calc(var(--pad) + min(34ch, 30vw) + 32px); display: flex; justify-content: center; gap: clamp(32px, 8vw, 120px); opacity: 0; transition: opacity .45s; pointer-events: none; }
 .cds__quotes.is-on { opacity: 1; }
 .cds__quotes figure { text-align: center; max-width: 24ch; }
 .cds__quotes figcaption { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); margin-bottom: 6px; }
@@ -280,8 +280,17 @@ img { max-width: 100%; display: block; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero__aside { text-align: left; }
 }
+@media (max-width: 1100px) {
+  .cds__sub { display: none; }
+  .cds__quotes { gap: 32px; }
+  .cds__quotes p { font-size: 13px; }
+}
+@media (max-width: 900px) {
+  .cds__quotes figure:nth-child(2) { display: none; }
+}
 @media (max-width: 760px) {
-  .cds__intro { top: auto; bottom: 150px; right: auto; left: var(--pad); text-align: left; }
+  .cds__quotes { right: var(--pad); }
+  .cds__intro { width: auto; top: auto; bottom: 150px; right: auto; left: var(--pad); text-align: left; }
   .cds__sub { display: none; }
   .cds__name { font-size: 30px; }
   .cds__credits { top: 112px; width: calc(100% - 2 * var(--pad)); }
