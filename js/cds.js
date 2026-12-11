@@ -45,9 +45,9 @@
     // title set on the disc like a film logo
     g.fillStyle = "rgba(250,248,242,.9)";
     g.textAlign = "center";
-    g.font = '500 96px "Bodoni Moda", Georgia, serif';
+    g.font = '200 92px "Unbounded", system-ui, sans-serif';
     g.fillText(d.dataset.title, 450, 290);
-    g.font = '400 30px "Bodoni Moda", Georgia, serif';
+    g.font = '400 26px "Instrument Sans", system-ui, sans-serif';
     g.fillText("JN Records", 450, 340);
     return c.toDataURL("image/jpeg", 0.86);
   };
@@ -85,8 +85,6 @@
       d.style.setProperty("--k", k);
     });
     setCurrent(Math.round(shown));
-    // dark nav text while the light hero is behind it
-    if (nav) nav.classList.toggle("is-light", root.getBoundingClientRect().bottom > 60);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
