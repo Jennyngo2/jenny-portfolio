@@ -72,12 +72,17 @@
   const frame = () => {
     target = progress() * (N - 1);
     shown += (target - shown) * (reduce ? 1 : 0.12);
-    const gap = discs[0].offsetWidth * 1.14;
-    track.style.transform = `translate3d(${-shown * gap}px,0,0)`;
+    // discs sit on a diagonal: each next one is further right and higher up,
+    // so as you scroll the current disc slides down-left and the next comes in from the top-right
+    const dw = discs[0].offsetWidth;
+    const gap = dw * 1.08;
+    const rise = dw * 0.36;
+    track.style.transform = `translate3d(${-shown * gap}px,${shown * rise}px,0)`;
     discs.forEach((d, k) => {
       const off = k - shown;
       d.style.setProperty("--off", off.toFixed(3));
       d.style.setProperty("--s", (1 - Math.min(1, Math.abs(off)) * 0.1).toFixed(3));
+      d.style.setProperty("--k", k);
     });
     setCurrent(Math.round(shown));
     // dark nav text while the light hero is behind it

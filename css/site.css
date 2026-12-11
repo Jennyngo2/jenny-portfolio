@@ -104,14 +104,14 @@ img { max-width: 100%; display: block; }
 .cds__credit dt, .cds__credit dd { padding: 5px 0; border-bottom: 1px solid rgba(18,18,18,.35); }
 .cds__credit dt { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; padding-top: 7px; }
 .cds__credit dd { text-align: right; }
-.cds__intro { position: absolute; top: 76px; right: var(--pad); z-index: 3; text-align: right; max-width: 30ch; }
+.cds__intro { position: absolute; bottom: 56px; right: var(--pad); z-index: 3; text-align: right; max-width: 30ch; }
 .cds__imprint { font: italic 400 15px var(--serif); }
-.cds__name { font: 400 clamp(36px, 4.6vw, 68px)/1 var(--serif); letter-spacing: -0.02em; margin: 4px 0 8px; }
+.cds__name { font: 400 clamp(32px, 3.4vw, 52px)/1 var(--serif); letter-spacing: -0.02em; margin: 4px 0 8px; }
 .cds__sub { font-size: 13px; color: #444; }
 .cds__stage { position: absolute; inset: 0; display: flex; align-items: center; perspective: 1800px; }
 .cds__track { display: flex; align-items: center; padding-left: calc(50vw - var(--d) / 2); --d: min(64svh, 78vw); will-change: transform; }
-.cd { --off: 0; --s: 1; flex: none; width: var(--d); height: var(--d); margin-right: calc(var(--d) * 0.14); border: 0; padding: 0; background: none; cursor: pointer; position: relative; border-radius: 50%;
-  transform: rotateX(38deg) rotateY(calc(var(--off) * -14deg)) rotateZ(-22deg) scale(var(--s, 1));
+.cd { --off: 0; --s: 1; --k: 0; flex: none; width: var(--d); height: var(--d); margin-right: calc(var(--d) * 0.08); border: 0; padding: 0; background: none; cursor: pointer; position: relative; border-radius: 50%;
+  transform: translateY(calc(var(--k) * var(--d) * -0.36)) rotateX(38deg) rotateY(calc(var(--off) * -10deg)) rotateZ(calc(-22deg + var(--off) * 14deg)) scale(var(--s, 1));
   transform-style: preserve-3d; transition: filter .4s; filter: drop-shadow(0 30px 40px rgba(0,0,0,.18)); }
 .cd:focus-visible { outline: 2px solid var(--ink2); outline-offset: 10px; }
 .cd__spin, .cd__sheen, .cd__hub { position: absolute; inset: 0; border-radius: 50%; }
